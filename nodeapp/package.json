@@ -1,0 +1,16 @@
+{
+  "name": "monica-arriola-podcast-shortener",
+  "version": "1.0.0",
+  "description": "URL Shortener & Under Construction Page for Monica Arriola Podcast",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

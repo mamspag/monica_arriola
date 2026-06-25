@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mónica Arriola | Sitio Web en Construcción</title>
+  <meta name="description" content="Sitio oficial de Mónica Arriola Podcast. Muy pronto compartiremos grandes episodios y contenidos contigo.">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Ambient Glowing Backgrounds -->
+  <div class="bg-glow-container">
+    <div class="bg-glow-orb orb-1"></div>
+    <div class="bg-glow-orb orb-2"></div>
+    <div class="bg-glow-orb orb-3"></div>
+  </div>
+
+  <main class="construction-hero">
+    <!-- Animated Podcast Mic Logo -->
+    <div class="logo-icon-wrapper">
+      <svg class="podcast-mic" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+        <path d="M19 10v1a7 7 0 0 1-14 0v-1" />
+        <line x1="12" x2="12" y1="19" y2="22" />
+      </svg>
+    </div>
+
+    <!-- Tags and Title -->
+    <span class="construction-tag">Próximamente</span>
+    <h1 class="gradient-title">Sitio Web en Construcción</h1>
+    <p class="construction-subtitle">
+      Estamos preparando una experiencia única para el lanzamiento del nuevo Podcast de Mónica Arriola. Prepárate para descubrir historias inspiradoras y conversaciones transformadoras.
+    </p>
+
+    <!-- Glassmorphic Form for Subscription (Interactive Visual Element) -->
+    <div class="glass-card">
+      <form id="subscribe-form" onsubmit="handleSubscribe(event)">
+        <div class="form-group" style="margin-bottom: 1.25rem;">
+          <label for="email">Sé el primero en enterarte</label>
+          <div class="input-wrapper">
+            <svg class="input-icon" viewBox="0 0 24 24" stroke="round" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="20" height="16" x="2" y="4" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+            <input type="email" id="email" class="form-input" placeholder="tu@correo.com" required>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary">
+          <span>Notificarme</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </button>
+      </form>
+    </div>
+
+    <!-- Toast container for subscriptions -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Footer with Admin Access Link -->
+    <footer class="footer-text">
+      <p>&copy; 2026 Mónica Arriola. Todos los derechos reservados. | <a href="/admin.html" class="admin-link">Acceso Panel</a></p>
+    </footer>
+  </main>
+
+  <script>
+    function handleSubscribe(e) {
+      e.preventDefault();
+      const emailInput = document.getElementById('email');
+      const email = emailInput.value.trim();
+      
+      if (email) {
+        showToast('¡Gracias! Te avisaremos cuando el sitio esté listo.', 'success');
+        emailInput.value = '';
+      }
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      toast.innerHTML = `
+        <span>${message}</span>
+        <button onclick="this.parentElement.remove()" style="background:transparent;border:none;color:inherit;cursor:pointer;font-weight:bold;margin-left:1rem;">&times;</button>
+      `;
+      container.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(20px)';
+        toast.style.transition = 'all 0.5s ease';
+        setTimeout(() => toast.remove(), 500);
+      }, 4000);
+    }
+  </script>
+</body>
+</html>
